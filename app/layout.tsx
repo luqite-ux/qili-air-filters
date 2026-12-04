@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { cookies } from 'next/headers'
 import { Manrope, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { MotionRoot } from '@/components/motion/motion-root'
 import { site } from '@/lib/site'
-import { PREVIEW_COOKIE } from '@/lib/site-content/site-content'
+import { PREVIEW_COOKIE, isSitePreviewEnabled } from '@/lib/site-content/site-content'
 import { previewUiState } from '@/lib/site-content/preview-ui.mjs'
 import './globals.css'
 
@@ -58,7 +57,7 @@ const organizationJsonLd = {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const preview = Boolean((await cookies()).get(PREVIEW_COOKIE)?.value)
+  const preview = await isSitePreviewEnabled()
   const previewUi = previewUiState(preview, process.env.NODE_ENV === 'production')
 
   return (
